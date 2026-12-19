@@ -1,12 +1,15 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useAuth } from '../lib/auth'
-import { ArrowRight, ArrowDownRight, Radar, CalendarRange, Waves, LifeBuoy, FileText, ListChecks, Satellite, Database, Cpu, Brain, Monitor, Check, Mail, Ship, Anchor, Compass, Building2 } from 'lucide-react'
+import { ArrowRight, ArrowDownRight, Radar, CalendarRange, Waves, LifeBuoy, FileText, ListChecks, Satellite, Database, Cpu, Brain, Monitor, Check, Mail, Ship, Anchor, Compass, Building2, ExternalLink, X, Plus } from 'lucide-react'
 import { Page } from '../components/Layout'
 import Linkedin from '../components/LinkedinIcon'
 import Demo, { BerthGantt } from '../components/Demo'
 import LeadForm from '../components/LeadForm'
 import { company, features, segments, pricing, awsServices } from '../data/company'
+import { stats, sources, alternatives, advantages, faqs } from '../data/market'
+
+const Src = ({ id }) => <a href={sources[id].url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 underline decoration-dotted underline-offset-2 hover:text-signal">{sources[id].label.split(' — ')[0]}<ExternalLink size={12} /></a>
 
 function useReveal() {
   useEffect(() => {
@@ -112,6 +115,45 @@ export default function Home() {
             </li>
           </ol>
         </div>
+      </section>
+
+      {/* WHY NOW — sourced figures */}
+      <section id="market" className="border-y border-ink/10 bg-white py-20 sm:py-28">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6">
+          <div className="reveal max-w-3xl"><Tag>Why now</Tag><h2 className="mt-4 font-display text-4xl font-semibold leading-tight sm:text-5xl">Ships are waiting longer, and every hour at anchor costs fuel.</h2>
+            <p className="mt-5 text-ink/70">Turnaround at Nigerian ports is rising as traffic grows, and the industry's answer — just-in-time arrival — depends on a berth time ships can trust. Every figure below links to its source.</p></div>
+          <div className="mt-12 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
+            {stats.map((s) => (
+              <article key={s.value} className="reveal flex flex-col rounded-3xl border border-ink/10 bg-paper p-6">
+                <p className="font-display text-4xl font-semibold text-signal">{s.value}</p>
+                <p className="mt-3 text-sm font-semibold">{s.label}</p>
+                <p className="mt-2 text-sm text-ink/60">{s.note}</p>
+                <p className="mt-auto pt-4 text-xs text-ink/55">Source: <Src id={s.source} /></p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* WHERE WE FIT — comparison */}
+      <section id="compare" className="mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-28">
+        <div className="reveal max-w-3xl"><Tag>Where Vesselgrid fits</Tag><h2 className="mt-4 font-display text-4xl font-semibold leading-tight sm:text-5xl">Hub ports have port-call platforms. Most terminals still have a spreadsheet.</h2></div>
+        <div className="reveal mt-12 overflow-x-auto rounded-3xl border border-ink/10 bg-white">
+          <table className="w-full min-w-[640px] text-left text-sm">
+            <thead className="bg-ink text-paper"><tr><th className="p-4 font-semibold">Today's option</th><th className="p-4 font-semibold">Mainly built for</th><th className="p-4 font-semibold">Gap for a terminal planner</th></tr></thead>
+            <tbody>
+              {alternatives.map((a) => (
+                <tr key={a.name} className="border-t border-ink/10 align-top"><td className="p-4 font-semibold">{a.name}</td><td className="p-4 text-ink/60">{a.who}</td><td className="p-4 text-ink/60"><span className="flex gap-2"><X size={16} className="mt-0.5 shrink-0 text-signal" />{a.gap}</span></td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {advantages.map(([t, d]) => (
+            <div key={t} className="reveal rounded-3xl bg-ink p-6 text-paper"><Check size={20} className="text-foam" /><h3 className="mt-3 font-display text-lg font-semibold">{t}</h3><p className="mt-1 text-sm text-paper/70">{d}</p></div>
+          ))}
+        </div>
+        <p className="mt-6 text-xs text-ink/50">Product names belong to their owners and are given as examples of each category, based on vendors' public descriptions.</p>
       </section>
 
       {/* FEATURES — bento */}
@@ -229,6 +271,19 @@ export default function Home() {
               { name: 'message', label: 'Message', type: 'textarea', full: true },
             ]} />
           </div>
+        </div>
+      </section>
+
+      {/* FAQ */}
+      <section id="faq" className="mx-auto max-w-4xl px-4 py-20 sm:px-6 sm:py-28">
+        <div className="reveal"><Tag>FAQ</Tag><h2 className="mt-4 font-display text-4xl font-semibold sm:text-5xl">Straight answers.</h2></div>
+        <div className="mt-10 divide-y divide-ink/10 rounded-3xl border border-ink/10 bg-white">
+          {faqs.map(([q, a]) => (
+            <details key={q} className="group p-6 [&_summary::-webkit-details-marker]:hidden">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-semibold">{q}<Plus size={18} className="shrink-0 text-signal transition group-open:rotate-45" /></summary>
+              <p className="mt-3 text-sm leading-relaxed text-ink/65">{a}</p>
+            </details>
+          ))}
         </div>
       </section>
 

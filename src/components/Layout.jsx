@@ -14,7 +14,7 @@ export function Logo({ light = false }) {
   )
 }
 
-const nav = [['Platform', '/#features'], ['How it works', '/#how'], ['Demo', '/#demo'], ['AWS', '/#aws'], ['Pricing', '/#pricing'], ['Team', '/#team'], ['Contact', '/#contact']]
+const nav = [['Why now', '/#market'], ['Platform', '/#features'], ['Demo', '/#demo'], ['AWS', '/#aws'], ['Pricing', '/#pricing'], ['FAQ', '/#faq'], ['Team', '/#team'], ['Contact', '/#contact']]
 
 export function Header() {
   const [open, setOpen] = useState(false)

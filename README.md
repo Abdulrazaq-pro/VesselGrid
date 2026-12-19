@@ -27,6 +27,9 @@ No secrets live in frontend code.
 ## SEO
 Title, description, canonical, Open Graph/Twitter tags, JSON-LD (Organization + SoftwareApplication), `robots.txt`, `sitemap.xml`, `favicon.svg`, `og-image.svg` (convert to PNG for best social preview support). `index.html` contains a static crawlable summary of the page that React replaces on mount.
 
+## Market data
+The "Why now" figures, competitor comparison and FAQ live in `src/data/market.js`, each figure with a source link (checked 19 Dec 2026). The full business concept, name/domain/LinkedIn checks and risks are in `docs/business-concept.md`.
+
 ## AWS
 The AWS section describes the **proposed** architecture (API Gateway, Lambda, S3, SageMaker, DynamoDB, Bedrock). None of it is deployed by this repo. Keep copy in `src/data/company.js` in sync if that changes.
 
